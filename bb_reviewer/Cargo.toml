@@ -1,0 +1,24 @@
+[package]
+name = "bb_reviewer"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+utils.workspace = true
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+sha2.workspace = true
+hex.workspace = true
+reqwest.workspace = true
+reqwest-middleware.workspace = true
+axum = "0.8"
+hmac = "0.12"
+thiserror = "2.0.21"
+http-cache-reqwest = "0.16.0"
+http-cache = {version = "0.21.0", default-features = false, features = ["cacache-tokio", "manager-cacache"]}
+futures-util = "0.3.34"
+anyhow.workspace = true
+clap.workspace = true
+toml = "1.1.8"

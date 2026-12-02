@@ -1,0 +1,36 @@
+# ─────────────────────────── Bitbucket ───────────────────────────
+[bitbucket]
+# Адрес сервера (без /scm и т.п. — только схема + хост + порт)
+base_url = "https://bitbucket.example.com"
+
+# Откуда брать креды. Самого пользователя и ключа в файле нет —
+# только имена переменных окружения, которые будут прочитаны при старте.
+username_env = "BITBUCKET_USERNAME"
+api_key_env  = "BITBUCKET_API_KEY"
+
+# Репозиториев можно указать сколько угодно.
+[[bitbucket.repositories]]
+project = "PROJ"
+repo    = "backend"
+label   = "backend"          # опционально, для логов
+
+[[bitbucket.repositories]]
+project = "PROJ"
+repo    = "frontend"
+label   = "frontend"
+
+[[bitbucket.repositories]]
+project = "OPS"
+repo    = "infra"
+
+# ───────────────────────────── Jira ──────────────────────────────
+[jira]
+base_url     = "https://jira.example.com"
+username_env = "JIRA_USERNAME"
+api_key_env  = "JIRA_API_KEY"
+
+# ─────────────────────────── Confluence ──────────────────────────
+[confluence]
+base_url     = "https://confluence.example.com"
+username_env = "CONFLUENCE_USERNAME"
+api_key_env  = "CONFLUENCE_API_KEY"
