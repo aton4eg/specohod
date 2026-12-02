@@ -1,7 +1,6 @@
 # Module Specification
 
 Module: crate_name::path::to::module  
-Rust File: src/path/to/module.rs
 
 ---
 

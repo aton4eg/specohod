@@ -4,9 +4,7 @@ MANDATORY INSTRUCTION ON HOW TO USE SPECIFICATIONS, FOLLOW IT:
 
 Carefully read the question.
 
-Assume what the question means and review the specifications presumably related to the question. You must read the specifications in the .spec.md files. Be sure to go from more general to more detailed.
-
-If details are needed and you are less than 95% confident in the answer, review the code that can provide a better answer to the question.
+Assume what the question means and review the specifications and code presumably related to the question. You must read the specifications in the .spec.md files. Be sure to go from more general to more detailed.
 
 Formulate your answer.
 
@@ -34,13 +32,7 @@ For every .rs file, a specification file .spec.md necessarily exists. EXAMPLE: i
 
 For every .spec.md file, a source code file .rs necessarily exists. EXAMPLE: if there is blabla.spec.md, then next to it in the same directory there is necessarily blabla.rs.
 
-For every .rs file, a file with a list of dependencies resolved to absolute file paths .deps.json necessarily exists. EXAMPLE: if there is blabla.rs, then next to it in the same directory there is necessarily blabla.deps.json.
-
-For every .deps.json file with resolved absolute file paths, a .rs source code file necessarily exists. EXAMPLE: if there is blabla.deps.json, then next to it in the same directory there is necessarily blabla.rs.
-
 For every .spec.md file, a source code file .rs necessarily exists. EXAMPLE: if there is blabla.spec.md, then next to it in the same directory there is necessarily blabla.rs.
-
-Use .deps.json to query a file’s dependencies.
 
 Before looking at the source code, be sure to read its specification, i.e., the .spec.md file next to the .rs file itself.
 

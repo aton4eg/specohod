@@ -1,0 +1,25 @@
+model:
+  default: "your-model-name"          # example: "openai/gpt-4o" or "anthropic/claude-sonnet"
+  provider: "your-provider"           # example: "openrouter", "anthropic", "custom"
+  base_url: "https://your-api-endpoint/v1" # set empty for default provider gateway
+  api_key: "${BB_CODE_REVIEWER_API_KEY}" # Ссылка на переменную из .env
+  context_length: 242000
+
+agent:
+  reasoning_effort: "high"            # none | low | minimal | medium | high | xhigh
+  max_turns: 100
+
+terminal:
+  backend: "local"                    
+  timeout: 900                        # 900 seconds to wait for command completion
+
+memory:
+  memory_enabled: false               # use skill evolution only
+  user_profile_enabled: false         # use skill evolution only
+
+# set timeout parameters to fit rate limiter
+providers:
+  your-provider-id:                   # set your provider id form above
+    models:
+      your-model-name:                # set model name from above
+        timeout_seconds: 300
