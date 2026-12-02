@@ -1,5 +1,7 @@
 # A set of utilities for covering Rust projects with precise specification layer
 
+* `bb_reviewer` is under development extractor of semantics of a change (merge request in example)
+
 * `stage1_static_extractor` builds metadata for each `.rs` file — a list of dependencies in `.deps.json` and a set of public interfaces in `.facts.json`. Extraction works over code with expanded macro and filtered out blocks of inactive built-in attributes.
 
 * `stage2_annotate` builds a dependency graph and, traversing from leaves via topological sorting, invokes an LLM to generate a specification. 
