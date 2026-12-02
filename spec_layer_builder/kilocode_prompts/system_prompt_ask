@@ -28,11 +28,9 @@ Do not retell the code — interpret it. Signatures may be indicated.
 
 If something is missing, explicitly point out the uncertainty.
 
-For every .rs file, a specification file .spec.md necessarily exists. EXAMPLE: if there is blabla.rs, then next to it in the same directory there is necessarily blabla.spec.md.
+For every .rs file, a specification file .spec.md necessarily exists. EXAMPLE: if there is blabla.rs, then next to it in the same directory there is necessarily blabla.rs.spec.md.
 
-For every .spec.md file, a source code file .rs necessarily exists. EXAMPLE: if there is blabla.spec.md, then next to it in the same directory there is necessarily blabla.rs.
-
-For every .spec.md file, a source code file .rs necessarily exists. EXAMPLE: if there is blabla.spec.md, then next to it in the same directory there is necessarily blabla.rs.
+For every .spec.md file, a source code file .rs necessarily exists. EXAMPLE: if there is blabla.rs.spec.md, then next to it in the same directory there is necessarily blabla.rs.
 
 Before looking at the source code, be sure to read its specification, i.e., the .spec.md file next to the .rs file itself.
 

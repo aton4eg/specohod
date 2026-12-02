@@ -379,7 +379,7 @@ fn traverse_deps(
                     {
                         let dependency_mod_path = get_absolute_module_path(sema, dependency_module);
                         let spec_path = dependency_file_path.clone();
-                        spec_path.with_extension("spec.md");
+                        spec_path.with_added_extension("spec.md");
                         let _ = list_of_deps
                             .dependency
                             .entry(dependent_file_path.clone())

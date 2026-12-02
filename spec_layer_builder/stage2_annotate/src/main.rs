@@ -4,7 +4,6 @@
 
 use std::{
     collections::{HashMap, HashSet},
-    fs::exists,
     path::PathBuf,
     sync::{Arc, Mutex},
 };
@@ -24,7 +23,7 @@ pub struct EconomyState {
 }
 
 impl EconomyState {
-    pub fn new(update_prompt: String, changed: HashSet<PathBuf>) -> Self {
+    pub fn new(update_prompt: String) -> Self {
         Self {
             update_prompt,
             dirty: Mutex::new(HashSet::new()),
@@ -392,12 +391,10 @@ mod processor {
         vars.insert("old_spec", old_spec.to_string());
         vars.insert("dep_spec", dep_spec.to_string());
 
-        let mut last_response = String::new();
         for attempt in 1..=10 {
             let user_prompt = template::render(&economy.update_prompt, &vars);
             match ctx.llm.generate(ctx.prompts.system, &user_prompt).await {
                 Ok(response) => {
-                    last_response = response.clone();
                     let last_word = response
                         .trim()
                         .split_whitespace()
@@ -645,10 +642,10 @@ mod processor {
 
         for module in modules {
             if module.new_prelim_spec_path.exists() {
-                std::fs::rename(&module.new_prelim_spec_path, &module.prelim_spec_path);
+                std::fs::rename(&module.new_prelim_spec_path, &module.prelim_spec_path).unwrap();
             }
             if module.new_prelim_spec_path.exists() {
-                std::fs::rename(&module.new_spec_path, &module.spec_path);
+                std::fs::rename(&module.new_spec_path, &module.spec_path).unwrap();
             }
         }
 
@@ -778,10 +775,7 @@ mod collector {
     use std::path::{Path, PathBuf};
     use walkdir::WalkDir;
 
-    #[derive(Debug, Deserialize)]
-    struct DepsFile {
-        dependency: Vec<Dependency>,
-    }
+
 
     #[allow(dead_code)]
     #[derive(Debug, Deserialize)]
@@ -821,12 +815,12 @@ mod collector {
             {
 
                 let rs_path = path.to_path_buf();
-                let deps_path = rs_path.with_extension("deps.json");
-                let facts_path = rs_path.with_extension("facts.json");
-                let spec_path = rs_path.with_extension("spec.md");
-                let prelim_spec_path = rs_path.with_extension("preliminary.spec.md");
-                let new_spec_path = rs_path.with_extension("spec.new.md");
-                let new_prelim_spec_path = rs_path.with_extension("preliminary.spec.new.md");
+                let deps_path = rs_path.with_added_extension("deps.json");
+                let facts_path = rs_path.with_added_extension("facts.json");
+                let spec_path = rs_path.with_added_extension("spec.md");
+                let prelim_spec_path = rs_path.with_added_extension("preliminary.spec.md");
+                let new_spec_path = rs_path.with_added_extension("spec.new.md");
+                let new_prelim_spec_path = rs_path.with_added_extension("preliminary.spec.new.md");
 
                 if rs_path.exists() {
   
@@ -1177,7 +1171,7 @@ async fn main() -> Result<()> {
             changed.len()
         );
         delete_changed_specs(&modules, &changed)?;
-        Some(Arc::new(EconomyState::new(update_prompt, changed)))
+        Some(Arc::new(EconomyState::new(update_prompt)))
     } else {
         None
     };
