@@ -409,7 +409,7 @@ fn traverse_deps(
             {
                 let dependency_mod_path = get_absolute_module_path(sema, dependency_module);
                 let spec_path = dependency_file_path.clone();
-                spec_path.with_extension("spec.md");
+                spec_path.with_added_extension("spec.md");
                 let _ = list_of_deps
                     .dependency
                     .entry(dependent_file_path)
@@ -476,13 +476,13 @@ fn is_pub<N: ast::HasVisibility>(node: &N) -> bool {
 fn write_facts(facts: &Vec<ModuleFacts>) {
     if let Some(first) = facts.first() {
         let json = serde_json::to_string_pretty(facts).unwrap();
-        let _ = fs::write(first.file_path.clone().with_extension("facts.json"), json);
+        let _ = fs::write(first.file_path.clone().with_added_extension("facts.json"), json);
     }
 }
 
 fn write_deps(file_path: PathBuf, md: HashSet<Dependency>) {
     let json = serde_json::to_string_pretty(&md).unwrap();
-    let _ = fs::write(file_path.with_extension("deps.json"), json);
+    let _ = fs::write(file_path.with_added_extension("deps.json"), json);
 }
 
 fn build_struct_definition_with_public_fields(
