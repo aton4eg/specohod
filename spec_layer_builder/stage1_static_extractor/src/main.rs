@@ -3,8 +3,7 @@
 // add custom attr list
 // push tests to main (include impls, generic traits and other stuff)
 // unwraps
-// 
-
+// attrs in cfg don't work ='(
 use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -18,7 +17,7 @@ use ra_ap_ide::{AnalysisHost, RootDatabase};
 use ra_ap_load_cargo::{LoadCargoConfig, ProcMacroServerChoice, load_workspace};
 use ra_ap_paths::Utf8PathBuf;
 use ra_ap_project_model::{ProjectManifest, ProjectWorkspace};
-use ra_ap_syntax::ast::{CfgPredicate, HasName};
+use ra_ap_syntax::ast::{CfgPredicate, HasAttrs, HasName};
 use ra_ap_syntax::{AstNode, ast};
 use ra_ap_vfs::{AbsPathBuf, Vfs};
 use rustc_hash::FxHashMap;
@@ -202,7 +201,7 @@ fn traverse_hir(
         cfg_options,
     );
 
-    //now go through declarations 
+    //now go through declarations. they are build with built-in attr applied
     for def in module.declarations(db) {
         match def {
             ModuleDef::Module(m) => {
@@ -337,11 +336,14 @@ fn traverse_deps(
 ) {
     let (_, dependent_file_path) = get_file_path_for_module(db, vfs, module).unwrap();
     //filter out active cfgs
-    if let Ok(res) = is_cfg_enabled(node, cfg_options)
-        && !res
-    {
-        return;
+
+    if is_node_cfg_disabled(node, cfg_options) {
+        return; 
     }
+
+    // if let Ok(res) = is_cfg_enabled(node,cfg_options) && !res{
+    //     return ;
+    // }
     //cast to item to expand macro, skip "use" (later cast to path gets reference to definitions independent of "use")
     //also module should be processed to 
     if let Some(item) = ast::Item::cast(node.clone()) {
@@ -724,4 +726,25 @@ fn is_cfg_enabled(node: &ra_ap_syntax::SyntaxNode, cfg_options: &CfgOptions) -> 
             CfgPredicate::cast(node.clone()).ok_or(())?,
         ))
         .ok_or(())
+}
+
+
+fn is_node_cfg_disabled(node: &ra_ap_syntax::SyntaxNode, cfg_options: &CfgOptions) -> bool {
+
+    node.children()
+        .filter_map(ast::Attr::cast).any(  |attr|  {
+
+            let Some(meta) = attr.meta() else { return false };
+            let Some(path) = meta.path() else { return false };
+            // Отбираем только #[cfg(...)], игнорируя #[derive], #[allow], #[cfg_attr] и т.п.
+            if path.to_string() != "cfg" {
+                return false;
+            }
+            // CFG_PREDICATE лежит внутри ATTR (в META/TOKEN_TREE), а не на самом ATTR.
+            let Some(cp) = attr.syntax().descendants().find_map(CfgPredicate::cast) else {
+                return false;
+            };
+            let ce = CfgExpr::parse_from_ast(cp);
+            matches!(cfg_options.check(&ce), Some(false))
+    })
 }

@@ -3,6 +3,7 @@
 * `bb_reviewer` is under development extractor of semantics of a change (merge request in example)
 
 * `stage1_static_extractor` builds metadata for each `.rs` file — a list of dependencies in `.deps.json` and a set of public interfaces in `.facts.json`. Extraction works over code with expanded macro and filtered out blocks of inactive built-in attributes.
+You can manipulate attributes with your toml file which gets parsed by the tool. 
 
 * `stage2_annotate` builds a dependency graph and, traversing from leaves via topological sorting, invokes an LLM to generate a specification. 
   The context consists of: 
@@ -40,3 +41,12 @@ Typical workflow is the following:
 3. make changes to source files
 4. extract interfacts with stage1_static_extractor
 5. ask to adjust coverage with stage2_annotate --incremental-economy
+
+
+Use cases
+
+- You can build doc over all the project using the specifications
+- If you cut out comments with comment-stripper you can run comment verification over comments and code+specs. Consistent and correct comments are critical for LLM usage over code
+- Race condition checker. Race conditions get checked much better over plain code (no code execution!). Just point out the suspicious place and entity, attach project's guidebook and ask to check correctness. I recommend run the check over code with correct comments or no comments at all (cut with comment-stripper).
+
+Nobody checked the tool over Antropic/OpenAI LLM's yet. I did some benchmarking over GLM and Deepseek LLM families with Kilocode harness + my system prompt system_prompt_ask + the specifications + guidebooks + plain code (no code execution and comments removed with comment-stripper).
